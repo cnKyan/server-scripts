@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 venv/
 .DS_Store
+miss-cron/miss-cron.env
+miss-cron/miss-cron.log

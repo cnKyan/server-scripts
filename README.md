@@ -15,6 +15,25 @@ mingyan.love 服务器上的运维脚本备份。
    她的访问轨迹单独成段，其余访客/爬虫/自有运维流量归并统计
 3. `python3 acess.py --report-now` 可立即生成一次日报用于测试
 
+## miss-cron — 想念定时任务
+
+- **部署位置**：`43.161.240.195:/www/1panel/www/sites/mingyan.love/scripts/miss-cron/`
+- **Cron**：每天 **10:00**（Asia/Shanghai）执行 `miss-schedule-daily.sh`，在 **10:00–22:00** 间随机 **两个时刻** 调用想念 API
+- **日志**：同目录 `miss-cron.log`
+- **凭据**：`miss-cron.env`（chmod 600，勿提交 git）
+
+```bash
+# 部署
+scp miss-cron/*.sh miss-cron/miss-cron.env.example 43.161.240.195:/www/1panel/www/sites/mingyan.love/scripts/miss-cron/
+ssh 43.161.240.195 "chmod +x /www/.../miss-cron/*.sh"
+
+# 手动测试立即想念一次
+ssh 43.161.240.195 "/www/1panel/www/sites/mingyan.love/scripts/miss-cron/miss-click.sh"
+
+# 手动测试随机调度（会后台 sleep）
+ssh 43.161.240.195 "/www/1panel/www/sites/mingyan.love/scripts/miss-cron/miss-schedule-daily.sh"
+```
+
 ## 部署更新
 
 ```bash
